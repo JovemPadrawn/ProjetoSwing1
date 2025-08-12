@@ -1,11 +1,59 @@
 import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class IMC {
+public class IMC extends JFrame{
     private JPanel principal;
-    private JTextField textField1;
-    private JTextField textField2;
+    private JTextField TF_Peso;
+    private JTextField TF_Altura;
     private JButton calcularButton;
     private JButton limparCamposButton;
-    private JTextField textField3;
-    private JTextField textField4;
+    private JTextField TF_IMC;
+    private JTextField TF_Classificacao;
+
+    public IMC(){
+        setContentPane(principal);
+        setVisible(true);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(400, 400);
+        setTitle("Calculadora de IMC");
+        setLocationRelativeTo(null);
+        calcularButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                //implementar um try com NumberFormatException ex
+                try{//parte verdadeira
+                    double peso = Double.parseDouble(TF_Peso.getText());
+                    double altura = Double.parseDouble(TF_Altura.getText());
+                    double imc = 0;
+                    if(peso > 0 && altura > 0){
+                        if (altura > 30)
+                            altura = altura / 100;
+                        imc = peso / (altura * altura);
+                        //TF_IMC.setText(String.valueOf(imc));
+                        TF_IMC.setText(String.valueOf(String.format("%.2f", imc)));
+                    }else{
+                        JOptionPane.showMessageDialog(null,"Peso e Altura devem ser maiores que Zero");
+                    }
+                    if (imc < 18.5) TF_Classificacao.setText("Abaixo do peso");
+                    else if (imc < 24.9) TF_Classificacao.setText("Peso normal");
+                    else if (imc < 29.9) TF_Classificacao.setText("Sobrepeso");
+                    else if (imc < 34.9) TF_Classificacao.setText("Obesidade grau 1");
+                    else if (imc < 39.9) TF_Classificacao.setText("Obesidade grau 2");
+                    else TF_Classificacao.setText("Obesidade grau 3 (severa)");
+                } catch (NumberFormatException ex){//parte falsa, onde ocorre o erro
+                    JOptionPane.showMessageDialog(null,"Peso e Altura devem ser numeros");
+                }
+            }
+        });
+        limparCamposButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                TF_Altura.setText("");
+                TF_Peso.setText("");
+                TF_IMC.setText("");
+                TF_Classificacao.setText("");
+            }
+        });
+    }
 }
